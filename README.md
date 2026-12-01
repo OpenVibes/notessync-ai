@@ -81,7 +81,7 @@ the admin CLI, backups and tests.
 
 Download from [Releases](../../releases):
 
-- **macOS** (`NotesSync-AI-<version>.dmg`): drag the app to Applications. The build is ad-hoc
+- **macOS 14+ on Apple silicon** (`NotesSync-AI-<version>.dmg`): drag the app to Applications. The build is ad-hoc
   signed and not notarised, so the first time, right-click the app and choose **Open**.
 - **Android** (`NotesSync-AI-<version>.apk`): open it on the phone and allow installing from that
   source. Requires Android 10 or later.
