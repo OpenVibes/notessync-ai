@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Product: NotesSync AI</title>
+<meta name="description" content="What NotesSync AI does: block editor, offline sync with line-by-line merging, hybrid search, Ask AI with citations, and 14 MCP tools for Claude.">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="assets/logo.svg" alt="" width="26" height="26">NotesSync AI</a>
+    <nav aria-label="Main">
+      <a href="./">Home</a>
+      <a href="product.html" aria-current="page">Product</a>
+      <a href="readmes.html">README variants</a>
+      <a class="gh" href="https://github.com/OpenVibes/notessync-ai">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="page-head">
+    <div class="wrap">
+      <h1>Everything in version 0.1.0.</h1>
+      <p>A notes app, a sync server and an MCP server that share one spec. Here's what each part does and what it runs on.</p>
+      <nav class="subnav" aria-label="On this page">
+        <a href="#editor">Editor</a>
+        <a href="#sync">Sync</a>
+        <a href="#search">Search and AI</a>
+        <a href="#mcp">MCP tools</a>
+        <a href="#screens">Screenshots</a>
+        <a href="#specs">Specs</a>
+      </nav>
+    </div>
+  </div>
+
+  <section class="band" id="editor">
+    <div class="wrap split">
+      <div>
+        <h2>Write in blocks, store as Markdown.</h2>
+        <p class="intro">Pages are plain Markdown underneath, so anything that reads Markdown, including an AI, can read them.</p>
+      </div>
+      <div class="feature-list" style="grid-template-columns:1fr">
+        <div><h3>Pages inside pages</h3><p>Every page has an emoji icon, a title and nested sub-pages. Star favorites; deleted pages go to Trash and can be restored.</p></div>
+        <div><h3>Block types</h3><p>Headings, paragraphs, bulleted, numbered and to-do lists, quotes, callouts, code blocks, dividers and images, with bold, italic, code, strikethrough and links inline.</p></div>
+        <div><h3>Shortcuts as you type</h3><p><code>#</code>, <code>-</code>, <code>1.</code>, <code>[]</code>, <code>&gt;</code>, <code>```</code> and <code>---</code> turn into blocks, and <code>/</code> opens a menu of all of them.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="sync">
+    <div class="wrap">
+      <h2>Sync that assumes you'll be offline.</h2>
+      <p class="intro">Clients push their changes, then pull what changed since their last cursor. The server numbers every change so nothing is fetched twice.</p>
+      <div class="feature-list">
+        <div><h3>Saved locally first</h3><p>The Mac app keeps notes in SQLite and Android in Room. Every edit is written there right away.</p></div>
+        <div><h3>Line-by-line merging</h3><p>When two devices edit the same page, the server runs a three-way merge, like git does for code.</p></div>
+        <div><h3>Conflict copies, not lost work</h3><p>If both edits touch the same lines, the server keeps both and puts a conflict copy next to the page.</p></div>
+        <div><h3>Background sync on Android</h3><p>WorkManager pushes and pulls when the network comes back, even if the app is closed.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="search">
+    <div class="wrap">
+      <h2>Search by words and by meaning.</h2>
+      <p class="intro">The server breaks every page into sections by heading and re-indexes it a couple of seconds after each change. All of the AI runs locally on Ollama.</p>
+      <div class="feature-list">
+        <div><h3>Hybrid search</h3><p>PostgreSQL full-text search, trigram matching for typos and <code>bge-m3</code> embeddings, merged with reciprocal rank fusion. Offline, the apps fall back to local full-text search.</p></div>
+        <div><h3>Ask AI</h3><p>Ask about all your notes or one page and its sub-pages. Answers come from your notes with numbered citations.</p></div>
+        <div><h3>AI actions</h3><p>Summarize, improve, fix grammar, make shorter or longer, continue writing, pull out action items, translate, or give your own instruction, on a page or a selection.</p></div>
+        <div><h3>Related pages</h3><p>Each page can show the pages closest to it in meaning.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="mcp">
+    <div class="wrap">
+      <h2>14 tools for Claude.</h2>
+      <p class="intro">The MCP server is built into the API at <code>/mcp</code> and uses a personal <code>nsk_</code> token you create and revoke in the app. Any MCP client works; Claude Code and Claude Desktop are documented.</p>
+      <div class="tools">
+        <div><code>list_pages</code><span>Child pages of a page, or the top-level pages.</span></div>
+        <div><code>get_page_tree</code><span>An indented outline of every page with its ID.</span></div>
+        <div><code>search_notes</code><span>Hybrid, keyword or semantic search with snippets.</span></div>
+        <div><code>read_page</code><span>A page's Markdown, metadata and children, with optional line numbers.</span></div>
+        <div><code>create_page</code><span>Create a new page.</span></div>
+        <div><code>update_page</code><span>Replace the title, content, icon or favorite flag, with an optional revision check.</span></div>
+        <div><code>edit_page</code><span>Exact find-and-replace edits, applied all together or not at all.</span></div>
+        <div><code>append_to_page</code><span>Add to the end of a page or of one heading's section.</span></div>
+        <div><code>move_page</code><span>Move a page under another page or to the top level.</span></div>
+        <div><code>delete_page</code><span>Move a page to Trash, or delete it permanently.</span></div>
+        <div><code>restore_page</code><span>Bring a page back from Trash.</span></div>
+        <div><code>list_recent</code><span>The most recently updated pages.</span></div>
+        <div><code>find_related</code><span>Pages related in meaning to a given page.</span></div>
+        <div><code>ask_notes</code><span>A question answered only from your notes, with citations.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="screens">
+    <div class="wrap">
+      <h2>The Mac app.</h2>
+      <p class="intro">Screenshots from version 0.1.0 on macOS.</p>
+      <div class="gallery">
+        <figure><img class="shot" src="images/mac-page.png" alt="A page open in the Mac app, with the page tree in the sidebar" loading="lazy"><figcaption>A page with the sidebar page tree.</figcaption></figure>
+        <figure><img class="shot" src="images/mac-ai.png" alt="The Ask AI panel answering a question with sources" loading="lazy"><figcaption>Ask AI, answering with numbered sources.</figcaption></figure>
+        <figure><img class="shot" src="images/mac-switcher.png" alt="The Cmd+K page switcher with search results" loading="lazy"><figcaption>Cmd+K to search and jump to any page.</figcaption></figure>
+        <figure><img class="shot" src="images/mac-trash.png" alt="The Trash view listing deleted pages with restore buttons" loading="lazy"><figcaption>Trash, where deleted pages can be restored.</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="specs">
+    <div class="wrap">
+      <h2>What it runs on.</h2>
+      <p class="intro">All three parts follow one spec, <a href="https://github.com/OpenVibes/notessync-ai/blob/main/docs/CONTRACT.md">docs/CONTRACT.md</a>.</p>
+      <table class="spec">
+        <tr><th scope="row">Server</th><td>FastAPI and PostgreSQL 17 with pgvector, in Docker Compose. API on port 8800; the database listens on localhost only.</td></tr>
+        <tr><th scope="row">AI models</th><td>Ollama on the same machine: <code>bge-m3</code> for embeddings, <code>qwen2.5:7b</code> for answers and actions.</td></tr>
+        <tr><th scope="row">macOS app</th><td>Native SwiftUI, macOS 14 or later on Apple silicon. SQLite with FTS5 on the device.</td></tr>
+        <tr><th scope="row">Android app</th><td>Kotlin and Jetpack Compose, Android 10 or later. Room with FTS4, WorkManager for sync.</td></tr>
+        <tr><th scope="row">Accounts</th><td>Username and password, short-lived access tokens with rotating refresh tokens, and personal <code>nsk_</code> tokens for AI agents. Sign-up closes after the first account unless you turn it on.</td></tr>
+        <tr><th scope="row">Network</th><td>The apps use plain HTTP, so keep the server on a private network such as Tailscale rather than the open internet.</td></tr>
+        <tr><th scope="row">License</th><td>MIT.</td></tr>
+      </table>
+      <pre class="arch" style="margin-top:28px" aria-label="Architecture diagram">macOS app (SQLite + FTS5) ─┐                       ┌─ PostgreSQL 17 + pgvector
+                           ├── HTTP /api/v1 ──► Server ┤
+Android app (Room + FTS4) ─┘                       └─ Ollama: bge-m3, qwen2.5:7b
+                                                 ▲
+Claude Code / Desktop ──── MCP (Streamable HTTP /mcp)</pre>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>NotesSync AI, MIT license.</span>
+    <a href="./">Home</a>
+    <a href="readmes.html">README variants</a>
+    <a href="https://github.com/OpenVibes/notessync-ai/releases/tag/v0.1.0">Download</a>
+    <a href="https://github.com/OpenVibes/notessync-ai">GitHub</a>
+  </div>
+</footer>
+</body>
+</html>
