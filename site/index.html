@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NotesSync AI: notes on your own server that your AI can read</title>
+<meta name="description" content="A self-hosted, offline-first notes app for macOS and Android. Sync through your own server, search by meaning, ask questions of your notes, and let Claude edit them through MCP.">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="assets/logo.svg" alt="" width="26" height="26">NotesSync AI</a>
+    <nav aria-label="Main">
+      <a href="./" aria-current="page">Home</a>
+      <a href="product.html">Product</a>
+      <a href="readmes.html">README variants</a>
+      <a class="gh" href="https://github.com/OpenVibes/notessync-ai">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <h1>Notes on your own server that your AI can read.</h1>
+      <p class="lede">NotesSync AI is a Notion-style notes app for Mac and Android that keeps working offline, syncs through a server you run, and lets Claude search and edit your pages through MCP.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://github.com/OpenVibes/notessync-ai/releases/tag/v0.1.0">Download v0.1.0</a>
+        <a class="btn btn-ghost" href="product.html">See how it works</a>
+      </div>
+      <p class="fine">Free and open source under the MIT license. macOS 14+ on Apple silicon, Android 10+.</p>
+
+      <div class="stage" id="stage" aria-label="Animation: Claude adds an item to a note and it appears on the Mac and the phone">
+        <div class="pane term">
+          <div class="pane-bar"><span class="dots"><i></i><i></i><i></i></span>Claude Code</div>
+          <div class="term-body" id="term" aria-live="polite">
+            <div class="prompt" id="t-prompt"></div>
+            <div class="tool" id="t-tool" hidden>● notessync · <b>edit_page</b> Groceries</div>
+            <div class="ok" id="t-ok" hidden>Applied 1 edit. rev 4, synced to 2 devices.</div>
+          </div>
+        </div>
+
+        <div class="pane">
+          <div class="pane-bar"><span class="dots"><i></i><i></i><i></i></span>NotesSync AI for Mac<span class="status" id="mac-status">Synced</span></div>
+          <div class="note">
+            <div class="emoji" aria-hidden="true">🧺</div>
+            <h3>Groceries</h3>
+            <ul class="todo">
+              <li class="done">Oat milk</li>
+              <li>Eggs</li>
+              <li>Basil</li>
+              <li class="new" data-new>Sourdough bread</li>
+            </ul>
+            <p class="meta">Written on the Mac. Edited from anywhere.</p>
+          </div>
+        </div>
+
+        <div class="pane phone">
+          <div class="screen">
+            <div class="pane-bar"><span class="status" id="phone-status">Synced</span></div>
+            <div class="note">
+              <h3>🧺 Groceries</h3>
+              <ul class="todo">
+                <li class="done">Oat milk</li>
+                <li>Eggs</li>
+                <li>Basil</li>
+                <li class="new" data-new>Sourdough bread</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      <button class="replay" id="replay" type="button">Play again</button>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2>One notebook, three ways in.</h2>
+      <p class="intro">Every device keeps a full local copy and talks to the same server. An edit from the Mac, the phone or Claude is just another change, so they all end up with the same page.</p>
+      <div class="three">
+        <div>
+          <div class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></div>
+          <h3>A native Mac app</h3>
+          <p>A block editor with Markdown shortcuts and a slash menu, a page tree you can drag around, and Cmd+K to jump anywhere.</p>
+        </div>
+        <div>
+          <div class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></div>
+          <h3>An Android app</h3>
+          <p>The same pages and editor on your phone. Edit with no signal and it syncs in the background once you're back online.</p>
+        </div>
+        <div>
+          <div class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 17l5-5-5-5M12 19h8"/></svg></div>
+          <h3>Your AI, through MCP</h3>
+          <p>Claude Code or Claude Desktop gets 14 tools to search, read, create and edit pages. Its edits sync like anyone else's.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap split">
+      <div>
+        <h2>Offline is the normal case.</h2>
+        <p class="intro">Each keystroke is saved on the device first. When the server is reachable, edits are pushed and merged line by line, the way git merges code.</p>
+        <p style="color:var(--slate);max-width:52ch;margin:0">If two devices change the same line, nothing is thrown away: the server keeps one version and saves the other as a conflict copy right next to the page, marked so you can't miss it.</p>
+      </div>
+      <div class="merge" aria-label="Example of a line-by-line merge">
+        <div><div class="who">Phone, offline</div>- [x] Oat milk<br><span class="chg">- [x] Eggs</span><br>- [ ] Basil</div>
+        <div><div class="who">Original</div>- [x] Oat milk<br>- [ ] Eggs<br>- [ ] Basil</div>
+        <div><div class="who">Claude</div>- [x] Oat milk<br>- [ ] Eggs<br>- [ ] Basil<br><span class="chg">- [ ] Bread</span></div>
+        <div class="result"><div class="who">After sync, on every device</div>- [x] Oat milk<br><span class="chg">- [x] Eggs</span><br>- [ ] Basil<br><span class="chg">- [ ] Bread</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap split flip">
+      <div>
+        <h2>Ask your notes a question.</h2>
+        <p class="intro">The server splits every page into sections and indexes them for both words and meaning. Search finds the page even when you don't remember the exact phrase.</p>
+        <div class="answer">
+          <p class="q">What did we decide about the launch date?</p>
+          <p>The launch moved to the second week of March so the Android build could catch up <sup><a href="#">1</a></sup>, and the release notes are due the Friday before <sup><a href="#">2</a></sup>.</p>
+          <ol><li>Meeting notes › Weekly sync</li><li>Projects › Launch checklist</li></ol>
+        </div>
+        <p style="color:var(--slate);font-size:14px;margin-top:12px">An example answer. Ask AI cites the pages it used, and says so when your notes don't contain the answer.</p>
+      </div>
+      <img class="shot" src="images/mac-ai.png" alt="The Mac app with the Ask AI panel open, showing an answer with numbered sources" loading="lazy" width="1600" height="1025">
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2>Runs on a machine you already have.</h2>
+      <p class="intro">The server is a Docker Compose stack: the API and PostgreSQL. AI runs on Ollama on the same machine, so your notes never leave your network.</p>
+      <ol class="steps">
+        <li><div><h3>Pull the two models</h3><pre class="cmd">ollama pull bge-m3
+ollama pull qwen2.5:7b</pre></div></li>
+        <li><div><h3>Start the server</h3><pre class="cmd">git clone https://github.com/OpenVibes/notessync-ai
+cd notessync-ai/server && cp .env.example .env   <span class="c"># set POSTGRES_PASSWORD and JWT_SECRET</span>
+docker compose up -d --build</pre></div></li>
+        <li><div><h3>Install the apps and create your account</h3><p style="margin:0;color:var(--slate)">Open the app, enter <code>http://my-server:8800</code>, and choose Create account. The first account is always allowed.</p></div></li>
+        <li><div><h3>Connect Claude</h3><pre class="cmd">claude mcp add --transport http notessync http://my-server:8800/mcp \
+  --header "Authorization: Bearer nsk_..."</pre><p style="margin:8px 0 0;color:var(--slate)">Create the token in Settings → AI access. On the Mac, one button runs this for you.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="band" id="download">
+    <div class="wrap">
+      <h2>Download</h2>
+      <p class="intro">Version 0.1.0. The apps need a running server to sync with.</p>
+      <div class="dl">
+        <a class="item" href="https://github.com/OpenVibes/notessync-ai/releases/download/v0.1.0/NotesSync-AI-0.1.0.dmg"><strong>macOS</strong><span>NotesSync-AI-0.1.0.dmg · 2.2 MB · macOS 14+, Apple silicon. Right-click and choose Open the first time.</span></a>
+        <a class="item" href="https://github.com/OpenVibes/notessync-ai/releases/download/v0.1.0/NotesSync-AI-0.1.0.apk"><strong>Android</strong><span>NotesSync-AI-0.1.0.apk · 3.9 MB · Android 10+.</span></a>
+        <a class="item" href="https://github.com/OpenVibes/notessync-ai"><strong>Server and source</strong><span>Docker Compose server, both apps and the sync spec on GitHub.</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>NotesSync AI, MIT license.</span>
+    <a href="product.html">Product</a>
+    <a href="readmes.html">README variants</a>
+    <a href="https://github.com/OpenVibes/notessync-ai/blob/main/docs/MCP.md">MCP guide</a>
+    <a href="https://github.com/OpenVibes/notessync-ai">GitHub</a>
+  </div>
+</footer>
+
+<script>
+(function () {
+  const prompt = document.getElementById("t-prompt");
+  const tool = document.getElementById("t-tool");
+  const ok = document.getElementById("t-ok");
+  const news = document.querySelectorAll("[data-new]");
+  const statuses = [document.getElementById("mac-status"), document.getElementById("phone-status")];
+  const text = "add sourdough bread to my groceries";
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let timers = [];
+  const at = (ms, fn) => timers.push(setTimeout(fn, ms));
+
+  function finalState() {
+    prompt.textContent = text; tool.hidden = false; ok.hidden = false;
+    news.forEach(n => n.classList.add("show"));
+  }
+  function run() {
+    timers.forEach(clearTimeout); timers = [];
+    prompt.textContent = ""; tool.hidden = true; ok.hidden = true;
+    news.forEach(n => n.classList.remove("show"));
+    statuses.forEach(s => { s.textContent = "Synced"; s.classList.remove("busy"); });
+    if (reduce) { finalState(); return; }
+    const caret = document.createElement("span"); caret.className = "caret";
+    prompt.appendChild(caret);
+    [...text].forEach((ch, i) => at(500 + i * 45, () => caret.before(ch)));
+    const t0 = 500 + text.length * 45 + 400;
+    at(t0, () => { caret.remove(); tool.hidden = false; });
+    at(t0 + 700, () => statuses.forEach(s => { s.textContent = "Syncing"; s.classList.add("busy"); }));
+    at(t0 + 1500, () => {
+      ok.hidden = false;
+      news.forEach(n => n.classList.add("show"));
+      statuses.forEach(s => { s.textContent = "Synced just now"; s.classList.remove("busy"); });
+    });
+  }
+  document.getElementById("replay").addEventListener("click", run);
+  const io = new IntersectionObserver(e => { if (e[0].isIntersecting) { run(); io.disconnect(); } }, { threshold: 0.4 });
+  io.observe(document.getElementById("stage"));
+})();
+</script>
+</body>
+</html>

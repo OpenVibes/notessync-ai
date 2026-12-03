@@ -1,0 +1,10 @@
+[
+  {"file": "00-current.md", "name": "Current README", "style": "What's on GitHub today, for comparison."},
+  {"file": "01-minimal.md", "name": "Minimal", "style": "Short and calm, Apple-style. Only what you need."},
+  {"file": "02-classic-oss.md", "name": "Classic open source", "style": "Badges, table of contents, every section."},
+  {"file": "03-visual-showcase.md", "name": "Visual showcase", "style": "Led by screenshots, with collapsible details."},
+  {"file": "04-story.md", "name": "Story", "style": "Starts from the problem and walks through a day."},
+  {"file": "05-developer-first.md", "name": "Developer first", "style": "Diagrams, API, MCP tools and curl examples."},
+  {"file": "06-ai-native.md", "name": "AI native", "style": "Pitched around Claude and MCP."},
+  {"file": "07-quickstart-guide.md", "name": "Quickstart guide", "style": "Checklists, troubleshooting and FAQ."}
+]
